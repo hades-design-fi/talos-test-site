@@ -19,6 +19,6 @@
  */
 import { site } from '../site.config'
 import { defineRoutes } from './core/routing/routes'
-import { exampleRoutes } from './examples/routes'
+import { exampleRoutes } from './site/routes'
 
 export const routes = defineRoutes(exampleRoutes, site)

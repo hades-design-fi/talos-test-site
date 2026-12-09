@@ -6,7 +6,7 @@
  * them here, and delete src/examples.
  */
 import type { ComponentType } from 'react'
-import { ExampleLayout, ExampleNotFound, examplePages } from '../examples/pages'
+import { ExampleLayout, ExampleNotFound, examplePages } from '../site/pages'
 
 export const Layout: ComponentType = ExampleLayout
 export const NotFoundPage: ComponentType = ExampleNotFound

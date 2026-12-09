@@ -8,7 +8,7 @@
  */
 import { contactForm } from './core/forms/presets'
 import type { FormSpec } from './core/forms/types'
-import { inquiryForm } from './examples/multipage/inquiry-form'
+import { inquiryForm } from './site/multipage/inquiry-form'
 
 export const forms: Record<string, FormSpec> = {
   contact: contactForm('fi'),

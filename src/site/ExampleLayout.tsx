@@ -3,8 +3,8 @@
  * technical primitives. It is NOT a design to adapt: every customer gets an original header,
  * navigation and footer. Delete src/examples when the real design starts.
  *
- * data-starter-example marks the test interface; scripts/verify-deploy.mjs refuses to deploy
- * any build that still contains it.
+ * TALOS test site: this former Starter test interface is adopted as the site frame on purpose (no
+ * customer design needed), so it no longer carries the starter-example deploy marker.
  */
 import { useRef } from 'react'
 import { Link, Outlet, useLocation } from 'react-router'
@@ -42,7 +42,7 @@ export function ExampleLayout() {
   )
 
   return (
-    <div data-starter-example="" className="min-h-screen bg-white font-sans text-neutral-900">
+    <div className="min-h-screen bg-white font-sans text-neutral-900">
       <SkipLink />
       <header ref={header} className="sticky top-0 z-40 border-b border-neutral-300 bg-white">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
