@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "id": "kahvi",
+      "item": "Kahvi",
+      "price": "2,90 €"
+    },
+    {
+      "id": "korvapuusti",
+      "item": "Korvapuusti",
+      "price": "3,50 €"
+    }
+  ]
+}

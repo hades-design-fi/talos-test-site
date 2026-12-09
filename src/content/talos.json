@@ -1,4 +1,125 @@
 {
-  "sections": [],
+  "sections": [
+    {
+      "id": "theatre",
+      "lifecycle": "period",
+      "record": "src/content/theatre.json",
+      "pages": [
+        "/"
+      ],
+      "description": "Kesäteatterin kausi: näytelmä, esitykset, liput, tiedotteet",
+      "template": [
+        {
+          "block": "text",
+          "from": "intro"
+        },
+        {
+          "block": "schedule",
+          "from": "showtimes"
+        },
+        {
+          "block": "priceList",
+          "from": "tickets"
+        },
+        {
+          "block": "infoBox",
+          "from": "notices[]"
+        },
+        {
+          "block": "imageText",
+          "from": "sections[]"
+        },
+        {
+          "block": "cta",
+          "from": "ticketLink"
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "lifecycle": "list",
+      "record": "src/content/events.json",
+      "pages": [
+        "/"
+      ],
+      "description": "Tapahtumat kesäteatterin lavalla",
+      "template": [
+        {
+          "block": "eventList",
+          "from": "items"
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "lifecycle": "list",
+      "record": "src/content/services.json",
+      "pages": [
+        "/"
+      ],
+      "description": "Palvelut, kuten salivuokra",
+      "template": [
+        {
+          "block": "cardGrid",
+          "from": "items"
+        }
+      ]
+    },
+    {
+      "id": "cafe-prices",
+      "lifecycle": "list",
+      "record": "src/content/cafe-prices.json",
+      "pages": [
+        "/"
+      ],
+      "description": "Kahvilan hinnasto",
+      "template": [
+        {
+          "block": "priceList",
+          "from": "items"
+        }
+      ]
+    },
+    {
+      "id": "opening-hours",
+      "lifecycle": "singleton",
+      "record": "src/content/opening-hours.json",
+      "pages": [
+        "/"
+      ],
+      "description": "Kahvilan aukioloajat (oma komponentti)",
+      "template": []
+    },
+    {
+      "id": "notices",
+      "lifecycle": "temporary",
+      "record": "src/content/notices.json",
+      "pages": [
+        "/"
+      ],
+      "description": "Väliaikaiset tiedotteet, kuten poikkeusaukiolot",
+      "template": [
+        {
+          "block": "infoBox",
+          "from": "items[]"
+        }
+      ]
+    },
+    {
+      "id": "gallery",
+      "lifecycle": "list",
+      "record": "src/content/gallery.json",
+      "pages": [
+        "/"
+      ],
+      "description": "Kuvagalleria",
+      "template": [
+        {
+          "block": "gallery",
+          "from": "items"
+        }
+      ]
+    }
+  ],
   "allowedLinks": []
 }

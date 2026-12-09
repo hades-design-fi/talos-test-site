@@ -131,7 +131,8 @@ export function validateRecord(record: unknown, template: TalosContract['section
   const problems: string[] = []
   for (const entry of template) {
     const value = readField(record as Record<string, unknown>, entry.from)
-    if (value === undefined || value === null) continue
+    // No data drops the block (resolveTemplate), so an empty list is valid too.
+    if (value === undefined || value === null || (Array.isArray(value) && value.length === 0)) continue
     const values = entry.from.endsWith('[]') ? (Array.isArray(value) ? value : [value]) : [value]
     values.forEach((v, i) => problems.push(...validators[entry.block](v, entry.from.endsWith('[]') ? `${entry.from.slice(0, -2)}[${i}]` : entry.from)))
     if (entry.block === 'cta') {

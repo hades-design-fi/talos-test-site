@@ -1,0 +1,32 @@
+{
+  "period": "2026",
+  "intro": {
+    "heading": "Nummisuutarit",
+    "paragraphs": [
+      "Aleksis Kiven komedia Kuunsillan lavalla kesällä 2026."
+    ]
+  },
+  "showtimes": [
+    {
+      "date": "2026-06-20",
+      "time": "18:00",
+      "title": "Nummisuutarit"
+    }
+  ],
+  "tickets": [
+    {
+      "item": "Aikuiset",
+      "price": "22 €"
+    },
+    {
+      "item": "Lapset (alle 12 v.)",
+      "price": "10 €"
+    }
+  ],
+  "notices": [],
+  "sections": [],
+  "ticketLink": {
+    "label": "Liput ja yhteystiedot",
+    "href": "/#yhteys"
+  }
+}

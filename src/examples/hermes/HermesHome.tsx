@@ -6,6 +6,7 @@
 import { contactForm } from '../../core/forms/presets'
 import { SectionLink } from '../../core/routing/links'
 import { ExampleForm } from '../ExampleForm'
+import { TalosSections } from '../../talos/TalosSections'
 
 const filler =
   'Tämä kappale on teknisen pohjan täytetekstiä. Se pitää osion riittävän korkeana, jotta ankkurilinkit, sticky-otsakkeen huomioiva vieritys ja selaimen takaisin-painike voidaan testata.'
@@ -26,6 +27,8 @@ export function HermesHome() {
           </SectionLink>
         </p>
       </section>
+      <TalosSections />
+
       <section id="palvelut" aria-labelledby="palvelut-title" className="min-h-[80vh] border-t border-neutral-300 py-12">
         <h2 id="palvelut-title" className="text-2xl font-bold">
           Palvelut

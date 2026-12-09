@@ -65,6 +65,9 @@ describe('validators', () => {
     expect(problems.join('\n')).toMatch(/images\[0\]: at least 800 px/)
     expect(problems.join('\n')).toMatch(/ticketLink.href: link not allowed/)
   })
+  it('accept an empty list as "no block"', () => {
+    expect(validateRecord({ showtimes: [], notices: [] }, theatre)).toEqual([])
+  })
   it('enforce list sizes', () => {
     expect(validators.cardGrid([], 'cards')).toContain('cards: 1–12 items allowed, found 0')
     expect(validators.cardGrid(Array.from({ length: 13 }, () => ({ title: 'X' })), 'cards')[0]).toMatch(/found 13/)
