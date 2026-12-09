@@ -12,6 +12,14 @@ export interface BlockProps<B extends BlockName> {
   level: 2 | 3 | 4
   /** Visible label for cancelled items, in the site's language. */
   cancelledLabel: string
+  /** The site's base path (BASE_PATH), prefixed to site-internal links. */
+  basePath: string
+}
+
+/** Site-internal paths ("/liput", "/#yhteys") get the base path; external links stay as they are. */
+export function resolveHref(href: string, basePath: string): string {
+  if (!href.startsWith('/') || href.startsWith('//')) return href
+  return `${basePath.replace(/\/$/, '')}${href}`
 }
 
 export type BlockComponents = { [B in BlockName]: (props: BlockProps<B>) => ReactNode }
@@ -101,7 +109,7 @@ export const defaultBlocks: BlockComponents = {
       <p>{data.text}</p>
     </aside>
   ),
-  cta: ({ data }) => (
-    <p data-block="cta"><a href={data.href}>{data.label}</a></p>
+  cta: ({ data, basePath }) => (
+    <p data-block="cta"><a href={resolveHref(data.href, basePath)}>{data.label}</a></p>
   ),
 }

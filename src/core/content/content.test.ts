@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { resolveHref } from '../../blocks'
 import { resolveTemplate } from './ContentZone'
 import { isActive, isAllowedLink, validateRecord, validators } from './limits'
 import type { TalosContract, TemplateEntry } from './types'
@@ -71,6 +72,11 @@ describe('validators', () => {
   it('enforce list sizes', () => {
     expect(validators.cardGrid([], 'cards')).toContain('cards: 1–12 items allowed, found 0')
     expect(validators.cardGrid(Array.from({ length: 13 }, () => ({ title: 'X' })), 'cards')[0]).toMatch(/found 13/)
+  })
+  it('prefix internal links with the base path only', () => {
+    expect(resolveHref('/#yhteys', '/talos-test-site/')).toBe('/talos-test-site/#yhteys')
+    expect(resolveHref('/liput', '/')).toBe('/liput')
+    expect(resolveHref('https://www.lippu.fi/x', '/demo/')).toBe('https://www.lippu.fi/x')
   })
   it('allow internal paths and allowlisted links only', () => {
     expect(isAllowedLink('/liput', [])).toBe(true)

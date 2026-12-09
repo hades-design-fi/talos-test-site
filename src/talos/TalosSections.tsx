@@ -7,6 +7,7 @@ import services from '../content/services.json'
 import contract from '../content/talos.json'
 import theatre from '../content/theatre.json'
 import { ContentZone } from '../core/content/ContentZone'
+import { BASE_PATH } from '../core/runtime'
 import type { TalosContract } from '../core/content/types'
 
 /**
@@ -53,7 +54,7 @@ export function TalosSections() {
           <h2 id={`${section.id}-title`} className="text-2xl font-bold">
             {section.id === 'opening-hours' ? 'Kahvilan aukioloajat' : titles[section.id]}
           </h2>
-          {section.id === 'opening-hours' ? <OpeningHours /> : <ContentZone record={records[section.id] ?? {}} template={section.template} level={3} />}
+          {section.id === 'opening-hours' ? <OpeningHours /> : <ContentZone record={records[section.id] ?? {}} template={section.template} level={3} basePath={BASE_PATH} />}
         </section>
       ))}
     </>

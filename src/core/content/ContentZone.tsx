@@ -41,18 +41,20 @@ export interface ContentZoneProps {
   /** Replace any default block with a project component that takes the same data. */
   blocks?: Partial<BlockComponents>
   cancelledLabel?: string
+  /** Pass BASE_PATH (core/runtime) so internal links work under a demo base path. Default "/". */
+  basePath?: string
   /** ISO date used to hide expired items; defaults to the build date (pages are prerendered). */
   today?: string
 }
 
 /** Renders a TALOS-managed section from its record and template. */
-export function ContentZone({ record, template, level = 2, blocks, cancelledLabel = 'Peruttu', today = new Date().toISOString().slice(0, 10) }: ContentZoneProps) {
+export function ContentZone({ record, template, level = 2, blocks, cancelledLabel = 'Peruttu', basePath = '/', today = new Date().toISOString().slice(0, 10) }: ContentZoneProps) {
   const components = { ...defaultBlocks, ...blocks }
   return (
     <>
       {resolveTemplate(record, template, today).map(({ block, data, key }) => {
-        const Component = components[block] as (props: { data: unknown; level: 2 | 3 | 4; cancelledLabel: string }) => React.ReactNode
-        return <Component key={key} data={data} level={level} cancelledLabel={cancelledLabel} />
+        const Component = components[block] as (props: { data: unknown; level: 2 | 3 | 4; cancelledLabel: string; basePath: string }) => React.ReactNode
+        return <Component key={key} data={data} level={level} cancelledLabel={cancelledLabel} basePath={basePath} />
       })}
     </>
   )
