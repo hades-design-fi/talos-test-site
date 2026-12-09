@@ -1,0 +1,31 @@
+# Dependencies and build output
+node_modules
+dist
+.ssr
+.e2e
+*.tsbuildinfo
+
+# Test output
+test-results
+playwright-report
+coverage
+
+# Environment files – never commit real values. Only the example is tracked.
+.env
+.env.*
+!.env.example
+
+# Local tooling and OS files
+.vite
+.cache
+*.log
+.DS_Store
+Thumbs.db
+.claude/settings.local.json
+
+# Large original source images (keep them out of Git unless they are small and licensed for redistribution)
+source-assets/stock
+
+# Raw photos unpacked from Facebook bundles: may show licence plates or other personal data.
+# Copy the photos you use to source-assets/original/ only after blurring them.
+source-assets/facebook-raw

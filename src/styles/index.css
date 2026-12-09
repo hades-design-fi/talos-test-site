@@ -1,0 +1,113 @@
+@import 'tailwindcss';
+/* Tailwind scans every project file for class names. Documentation, build scripts and tests
+   never render markup, so they must not add CSS (a doc that names a blur utility would ship it). */
+@source not "../../docs";
+@source not "../../*.md";
+@source not "../../scripts";
+@source not "../../tests";
+
+/*
+ * Hades Design starter – TECHNICAL base styles only.
+ * No palette, no fonts, no component styles: every customer gets an original design system.
+ * Define the customer's tokens in @theme (colours, fonts, spacing scale …) and build the design
+ * in the project's own components.
+ */
+@theme {
+  /* Customer design tokens, e.g. --color-brand: …; --font-display: …; */
+}
+
+@layer base {
+  html {
+    /* Anchor targets land below the sticky header (useStickyHeaderOffset keeps it exact).
+       Also give --header-offset a CSS default matching the header design. */
+    scroll-padding-top: var(--header-offset, 0px);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* Visible keyboard focus everywhere; restyle per design but never remove. */
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  /* Programmatic focus targets (route changes, skip link, in-page sections). */
+  #main:focus,
+  [tabindex='-1']:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /*
+   * Pointer cursor on every enabled clickable element – Master Prompt §15 "Mandatory Pointer Cursor
+   * for Interactive Elements" (Hermes, Apollo and Zeus). Tailwind's preflight leaves buttons with
+   * the default arrow. `cursor` is inherited, so text, icons and images inside a control get the
+   * pointer too: the whole clickable area. :where() keeps the specificity at zero, so a component
+   * may still choose another cursor (grab, zoom-in …) with a utility class.
+   * Custom controls are <button>, <a href> or carry a widget role – never a bare <div onClick>.
+   * A <label for="…"> that is not wrapped around its checkbox/radio needs `cursor-pointer`.
+   * Keep this list in sync with INTERACTIVE in tests/starter/cursor.spec.ts.
+   */
+  :where(
+      a[href],
+      area[href],
+      button,
+      summary,
+      select,
+      input:is([type='checkbox'], [type='radio'], [type='button'], [type='submit'], [type='reset'], [type='image'], [type='file'], [type='color'], [type='range']),
+      label:has(input:is([type='checkbox'], [type='radio'])),
+      [role='button'],
+      [role='link'],
+      [role='tab'],
+      [role='menuitem'],
+      [role='menuitemcheckbox'],
+      [role='menuitemradio'],
+      [role='option'],
+      [role='switch'],
+      [role='checkbox'],
+      [role='radio'],
+      [role='treeitem']
+    ) {
+    cursor: pointer;
+  }
+
+  /* Disabled controls (and the label of a disabled checkbox/radio) never show the pointer. */
+  :where(:disabled, [aria-disabled='true'], label:has(input:is([type='checkbox'], [type='radio']):disabled)) {
+    cursor: not-allowed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Skip link (core/a11y): hidden until focused, then on top of everything. */
+.skip-link {
+  position: fixed;
+  left: 0.75rem;
+  top: 0.75rem;
+  z-index: 1000;
+  padding: 0.75rem 1rem;
+  background: Canvas;
+  color: CanvasText;
+  border: 2px solid CanvasText;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* Form honeypot (core/forms): off-screen, never shown. */
+.hp-field {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

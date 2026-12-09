@@ -1,0 +1,32 @@
+# Quality gate for every push and pull request. Never deploys anything.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      # Chromium before the unit tests: scripts/report-pdf.test.mjs (run by npm test) launches it.
+      # Runner images ship the Chromium system libraries; fall back to a plain install if apt mirrors are down.
+      - run: npx playwright install --with-deps chromium || npx playwright install chromium
+      - run: npm test
+      - run: npm run build
+      - run: npm run check
+      - run: npm run check:secrets
+      - run: npm run test:e2e

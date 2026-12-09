@@ -1,0 +1,92 @@
+# Publishes the site to GitHub Pages.
+#
+# SAFEGUARDS – nothing is published unless all of these hold:
+#   1. The repository variable DEPLOY_ENABLED is "true" (Settings → Secrets and variables →
+#      Actions → Variables). A freshly initialised project – and the starter itself – never
+#      deploys. Set it only for the customer's own, authorised repository.
+#   2. `npm run verify:deploy` passes: not the starter, site.config.ts → deployment.repository /
+#      githubOwner match THIS repository, the example interface is gone, no placeholders, and the
+#      demo/production safeguards are consistent (docs/DEPLOYMENT.md).
+#   3. Lint, type check, unit tests, build checks, the secret scan and the browser tests pass.
+#
+# Demo (site.config.ts → mode: 'demo'): served from https://<owner>.github.io/<repository>/ with
+# noindex. Production: built for site.config.ts → deployment.productionUrl.
+#
+# Optional repository variables (public values only – never put secrets in variables):
+#   SITE_URL            override the URL the build is served from
+#   FORM_ENDPOINT       production contact form web app (apps-script/README.md)
+#   TURNSTILE_SITE_KEY  production Cloudflare Turnstile site key (invisible widget)
+#   ANALYTICS_ID        production analytics ID (Zeus add-on, consent required)
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; never cancel a deployment that is already running.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+      FORM_ENDPOINT: ${{ vars.FORM_ENDPOINT }}
+      TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
+      ANALYTICS_ID: ${{ vars.ANALYTICS_ID }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Resolve the demo URL from this repository
+        run: |
+          MODE=$(node --input-type=module -e "const { site } = await import('./site.config.ts'); console.log(site.mode)")
+          echo "Site mode: $MODE"
+          if [ "$MODE" = "demo" ] && [ -z "$SITE_URL" ]; then
+            OWNER=$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')
+            echo "SITE_URL=https://$OWNER.github.io/${GITHUB_REPOSITORY#*/}/" >> "$GITHUB_ENV"
+          fi
+
+      - run: npm run lint
+      - run: npm run typecheck
+      # Chromium before the unit tests: scripts/report-pdf.test.mjs (run by npm test) launches it.
+      # Runner images ship the Chromium system libraries; fall back to a plain install if apt mirrors are down.
+      - run: npx playwright install --with-deps chromium || npx playwright install chromium
+      - run: npm test
+      - run: npm run build
+      - run: npm run check
+      - run: npm run check:secrets
+
+      - name: Deployment gate
+        run: npm run verify:deploy
+
+      - run: npm run test:e2e
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

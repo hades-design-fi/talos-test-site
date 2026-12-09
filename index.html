@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <!--head:start-->
+    <title>Hades Starter</title>
+    <meta name="robots" content="noindex, nofollow" data-head />
+    <!--head:end-->
+    <script>
+      // Boot script: runs before first paint. Keep it tiny and dependency-free.
+      //  - html.js     JavaScript is available (enables progressive "start states" in CSS)
+      //  - html.intro  fresh load of a home page without reduced motion (signature intro, §5)
+      //  - failsafe    if the app never boots, both are removed so all content is visible
+      ;(function () {
+        try {
+          var d = document.documentElement
+          d.classList.add('js')
+          var base = '%BASE_URL%'
+          var homes = "%HOME_PATHS%"
+          var p = location.pathname
+          if (p.indexOf(base) === 0) p = '/' + p.slice(base.length)
+          else if (p + '/' === base) p = '/'
+          p = p.replace(/index\.html$/, '').replace(/\/+$/, '') || '/'
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          if (homes.indexOf(p) > -1 && !reduce) d.classList.add('intro')
+          setTimeout(function () {
+            if (!window.__appReady) {
+              d.classList.remove('js')
+              d.classList.remove('intro')
+            }
+          }, 4000)
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--app--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
