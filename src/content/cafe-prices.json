@@ -9,6 +9,26 @@
       "id": "korvapuusti",
       "item": "Korvapuusti",
       "price": "3,50 €"
+    },
+    {
+      "item": "Tee",
+      "price": "2,50 €",
+      "id": "tee"
+    },
+    {
+      "item": "Mustikkapiirakka",
+      "price": "4,20 €",
+      "id": "mustikkapiirakka"
+    },
+    {
+      "item": "Lohikeitto ja leipä",
+      "price": "12,90 €",
+      "id": "lohikeitto-ja-leipa"
+    },
+    {
+      "item": "Kasvissosekeitto",
+      "price": "10,50 €",
+      "id": "kasvissosekeitto"
     }
   ]
 }
