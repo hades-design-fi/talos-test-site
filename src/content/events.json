@@ -1,3 +1,11 @@
 {
-  "items": []
+  "items": [
+    {
+      "title": "Lavatanssit",
+      "date": "2027-08-14",
+      "time": "19–23",
+      "description": "Tahdissa Orkesteri Kuunvalo. Liput 15 € ovelta.",
+      "id": "lavatanssit-2027-08-14"
+    }
+  ]
 }
