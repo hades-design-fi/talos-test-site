@@ -63,7 +63,7 @@ These are defined in `src/core/content/limits.ts`, and TALOS enforces the same o
 | text | Heading 80 characters, up to 6 paragraphs of 600 |
 | imageText | As text, plus an image at least 800 px wide with alt text |
 | cardGrid | 1–12 cards |
-| gallery | 1–24 images |
+| gallery | Any number of images, newest first; no image twice. 1000 is a safeguard against abnormal storage growth, not a design limit |
 | schedule | 1–60 rows |
 | priceList | 1–30 rows, each price with a currency |
 | eventList | 1–50 events |
@@ -71,3 +71,19 @@ These are defined in `src/core/content/limits.ts`, and TALOS enforces the same o
 | cta | Label 40 |
 
 Design every managed section for the whole range: no items to the maximum, and the longest texts.
+
+### Images and galleries
+
+- A content image is `{ src, thumb?, alt, width, height }`. TALOS writes a WebP at most 2000 px wide
+  and a 640 px `thumb` beside it, under `public/media/talos/`. Blocks load images lazily, under the
+  site's base path, and offer the thumbnail through `srcset`, so a grid never downloads full-size
+  photos.
+- A gallery holds its images newest first: TALOS adds new photos at the top and never deletes one.
+  The default gallery block shows the first 12 and puts the rest behind a native "show more"
+  (`<details>`, no JavaScript; `ContentZone`'s `moreLabel`). Images behind it load only when opened.
+  Each image links to its full size.
+- TALOS recognises the same photo posted again (re-encoded, resized or slightly cropped) by a
+  perceptual hash in its file name, and leaves it out. The validation also rejects the same `src`
+  twice in one gallery.
+- A project gallery design replaces the block like any other (`ContentZone`'s `blocks`): it receives
+  the same newest-first list and may page, filter or lay it out as the site's design needs.

@@ -6,7 +6,10 @@
 
 export interface ContentImage {
   src: string
+  /** A smaller rendition of the same image for grids (TALOS writes a 640 px WebP). */
+  thumb?: string
   alt: string
+  /** The full image's size; the thumbnail keeps its aspect ratio. */
   width: number
   height: number
 }
@@ -68,6 +71,7 @@ export interface BlockData {
   text: TextData
   imageText: ImageTextData
   cardGrid: Card[]
+  /** Newest first: TALOS adds new images at the top. */
   gallery: ContentImage[]
   schedule: ScheduleRow[]
   priceList: PriceRow[]

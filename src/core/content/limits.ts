@@ -14,7 +14,10 @@ export const limits = {
   shortTextMax: 300,
   imageMinWidth: 800,
   cardGrid: [1, 12],
-  gallery: [1, 24],
+  /** Not a design limit: a safeguard against abnormal storage growth (about 400 MB of images). */
+  gallery: [1, 1000],
+  /** Gallery images shown before "show more"; the rest load lazily when opened. */
+  galleryShown: 12,
   schedule: [1, 60],
   priceList: [1, 30],
   eventList: [1, 50],
@@ -40,7 +43,7 @@ const optionalDate: Check = (value, path) => (value === undefined ? [] : date(va
 const image: Check = (value, path) => {
   const img = value as Partial<ContentImage> | undefined
   if (!img || typeof img !== 'object') return [`${path}: image required`]
-  const problems = [...text(300)(img.src, `${path}.src`), ...text(250)(img.alt, `${path}.alt`)]
+  const problems = [...text(300)(img.src, `${path}.src`), ...optionalText(300)(img.thumb, `${path}.thumb`), ...text(250)(img.alt, `${path}.alt`)]
   if (typeof img.width !== 'number' || img.width < limits.imageMinWidth) problems.push(`${path}: at least ${limits.imageMinWidth} px wide`)
   if (typeof img.height !== 'number' || img.height <= 0) problems.push(`${path}: height required`)
   return problems
@@ -80,7 +83,10 @@ export const validators: { [B in BlockName]: Check } = {
     ...optionalImage(c.image, `${p}.image`),
     ...optionalDate(c.date, `${p}.date`),
   ]),
-  gallery: list(limits.gallery, (img, p) => image(img, p)),
+  gallery: (value, path) => [
+    ...list(limits.gallery, (img, p) => image(img, p))(value, path),
+    ...(Array.isArray(value) ? value.flatMap((img, i) => (value.findIndex((other) => (other as ContentImage)?.src === (img as ContentImage)?.src) < i ? [`${path}[${i}]: the same image twice`] : [])) : []),
+  ],
   schedule: list(limits.schedule, (r, p) => [
     ...date(r.date, `${p}.date`),
     ...text(limits.titleMax)(r.title, `${p}.title`),

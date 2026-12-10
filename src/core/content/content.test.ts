@@ -1,8 +1,10 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { resolveHref } from '../../blocks'
-import { resolveTemplate } from './ContentZone'
+import { ContentZone, resolveTemplate } from './ContentZone'
 import { isActive, isAllowedLink, validateRecord, validators } from './limits'
 import type { TalosContract, TemplateEntry } from './types'
 
@@ -37,7 +39,7 @@ const rich = {
     { date: '2027-06-20', time: '14:00', title: 'Tukkijoella', status: 'cancelled' },
   ],
   tickets: [{ item: 'Aikuiset', price: '25 €' }, { item: 'Lapset', price: '12 €' }],
-  images: [image, image],
+  images: [image, { ...image, src: '/media/talos/b.webp' }],
   notices: [
     { heading: 'Lisäesityksiä', text: 'Heinäkuussa kolme lisäesitystä.', tone: 'info' },
     { heading: 'Vanha', text: 'Ei enää voimassa.', tone: 'info', validUntil: '2027-01-01' },
@@ -96,5 +98,37 @@ describe('resolveTemplate', () => {
   it('isActive respects validFrom and validUntil inclusively', () => {
     expect(isActive({ validFrom: '2027-06-25', validUntil: '2027-06-26' }, '2027-06-26')).toBe(true)
     expect(isActive({ validUntil: '2027-06-26' }, '2027-06-27')).toBe(false)
+  })
+})
+
+describe('gallery without a fixed capacity', () => {
+  const many = (n: number) => Array.from({ length: n }, (_, i) => ({ src: `/media/talos/${i}.webp`, thumb: `/media/talos/${i}-640.webp`, alt: `Kuva ${i}`, width: 1600, height: 900 }))
+
+  it('accepts a large gallery up to the storage safeguard, and no image twice', () => {
+    expect(validators.gallery(many(1000), 'images')).toEqual([])
+    expect(validators.gallery(many(1001), 'images')).toEqual(['images: 1–1000 items allowed, found 1001'])
+    const [first] = many(1)
+    expect(validators.gallery([first, first], 'images')).toEqual(['images[1]: the same image twice'])
+    expect(validators.gallery([{ ...first, thumb: '' }], 'images')).toEqual(['images[0].thumb: text required'])
+  })
+
+  it('shows the newest images first, the rest behind a native "show more", thumbnails under the base path', () => {
+    const html = renderToStaticMarkup(createElement(ContentZone, { record: { images: many(30) }, template: [{ block: 'gallery', from: 'images' }], basePath: '/demo/', moreLabel: 'Lisää kuvia' }))
+    const [shown, more] = html.split('<details>')
+    expect(shown?.match(/<li>/g)).toHaveLength(12)
+    expect(more?.match(/<li>/g)).toHaveLength(18)
+    expect(more).toContain('<summary>Lisää kuvia (18)</summary>')
+    expect(shown?.indexOf('Kuva 0')).toBeLessThan(shown?.indexOf('Kuva 1') ?? 0)
+    expect(html).toContain('href="/demo/media/talos/0.webp"')
+    // HTML attribute names are case-insensitive: React writes srcSet, browsers read srcset.
+    expect(html).toMatch(/srcset="\/demo\/media\/talos\/0-640\.webp 640w, \/demo\/media\/talos\/0\.webp 1600w"/i)
+    expect(html.match(/loading="lazy"/g)).toHaveLength(30)
+  })
+
+  it('needs no "show more" for a small gallery, and works without thumbnails', () => {
+    const html = renderToStaticMarkup(createElement(ContentZone, { record: { images: [image] }, template: [{ block: 'gallery', from: 'images' }] }))
+    expect(html).not.toContain('<details>')
+    expect(html).toContain('src="/media/talos/a.webp"')
+    expect(html).not.toMatch(/srcset/i)
   })
 })

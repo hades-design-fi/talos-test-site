@@ -33,6 +33,15 @@
           "block": "cta",
           "from": "ticketLink"
         }
+      ],
+      "required": [
+        "intro.heading",
+        "showtimes",
+        "tickets"
+      ],
+      "persistent": [
+        "ticketLink",
+        "sections"
       ]
     },
     {
@@ -48,7 +57,17 @@
           "block": "eventList",
           "from": "items"
         }
-      ]
+      ],
+      "key": [
+        "title",
+        "date"
+      ],
+      "required": [
+        "title",
+        "date"
+      ],
+      "cancellable": true,
+      "expiresBy": "date"
     },
     {
       "id": "services",
@@ -63,7 +82,15 @@
           "block": "cardGrid",
           "from": "items"
         }
-      ]
+      ],
+      "key": [
+        "title"
+      ],
+      "required": [
+        "title",
+        "text"
+      ],
+      "removable": true
     },
     {
       "id": "cafe-prices",
@@ -78,6 +105,13 @@
           "block": "priceList",
           "from": "items"
         }
+      ],
+      "key": [
+        "item"
+      ],
+      "required": [
+        "item",
+        "price"
       ]
     },
     {
@@ -103,6 +137,14 @@
           "block": "infoBox",
           "from": "items[]"
         }
+      ],
+      "key": [
+        "heading"
+      ],
+      "required": [
+        "heading",
+        "text",
+        "tone"
       ]
     },
     {
@@ -112,14 +154,24 @@
       "pages": [
         "/"
       ],
-      "description": "Kuvagalleria",
+      "description": "Kuvagalleria: valokuvat lavasta, katsomosta, kahvilasta ja tapahtumapaikasta, ei henkilökuvia",
       "template": [
         {
           "block": "gallery",
           "from": "items"
         }
-      ]
+      ],
+      "key": [
+        "src"
+      ],
+      "required": [
+        "src",
+        "alt",
+        "width",
+        "height"
+      ],
+      "appendOnly": true
     }
   ],
-  "allowedLinks": []
+  "allowedLinks": ["https://kuunsilta.fi"]
 }

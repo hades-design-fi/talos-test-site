@@ -52,7 +52,8 @@ const maximum = {
   intro: { heading: long(80), paragraphs: Array.from({ length: 6 }, () => long(600)) },
   feature: { heading: long(80), paragraphs: Array.from({ length: 6 }, () => long(600)), image },
   cards: Array.from({ length: 12 }, () => ({ title: long(120), text: long(600), image, date: '2027-06-19' })),
-  images: Array.from({ length: 24 }, () => image),
+  // A gallery has no design limit; 1000 is the storage safeguard. The rest open from "show more".
+  images: Array.from({ length: 1000 }, (_, i) => ({ ...image, alt: `Kuva lavalta ${i + 1}` })),
   showtimes: Array.from({ length: 60 }, (_, i) => ({ date: '2027-06-19', time: '18:00', title: long(120), place: long(120), status: i % 7 ? 'scheduled' : 'cancelled' })),
   prices: Array.from({ length: 30 }, () => ({ category: long(60), item: long(120), price: '1 299,90 €', unit: long(30), note: long(300) })),
   events: Array.from({ length: 50 }, () => ({ title: long(120), date: '2027-06-19', time: '19:00–23:00', place: long(120), description: long(600) })),
@@ -71,6 +72,9 @@ function html(record: Record<string, unknown>): string {
 for (const [name, record] of Object.entries({ minimum, maximum })) {
   test(`content blocks with ${name} data: no horizontal overflow and no axe violations`, async ({ page }) => {
     await page.setContent(html(record))
+    // Open the gallery's "show more" (when there is one), so the whole gallery is measured.
+    const more = page.locator('[data-block="gallery"] summary')
+    if ((await more.count()) > 0) await more.click()
     const overflow = await page.evaluate(() => {
       const width = document.documentElement.clientWidth
       return [...document.querySelectorAll('[data-block] *, [data-block]')]

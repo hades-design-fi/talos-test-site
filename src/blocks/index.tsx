@@ -4,6 +4,7 @@
  * a bespoke component that accepts the same data (pass it to ContentZone's `blocks`).
  */
 import type { ReactNode } from 'react'
+import { limits } from '../core/content/limits'
 import type { BlockData, BlockName, Card, ContentImage, EventItem, PriceRow, ScheduleRow } from '../core/content/types'
 
 export interface BlockProps<B extends BlockName> {
@@ -12,8 +13,10 @@ export interface BlockProps<B extends BlockName> {
   level: 2 | 3 | 4
   /** Visible label for cancelled items, in the site's language. */
   cancelledLabel: string
-  /** The site's base path (BASE_PATH), prefixed to site-internal links. */
+  /** The site's base path (BASE_PATH), prefixed to site-internal links and images. */
   basePath: string
+  /** Label of the gallery's "show more" control, in the site's language. */
+  moreLabel: string
 }
 
 /** Site-internal paths ("/liput", "/#yhteys") get the base path; external links stay as they are. */
@@ -29,8 +32,27 @@ function Heading({ level, children }: { level: 2 | 3 | 4; children: ReactNode })
   return <Tag>{children}</Tag>
 }
 
-function Img({ image }: { image: ContentImage }) {
-  return <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+/**
+ * A content image under the site's base path, loaded lazily. With a thumbnail, the browser picks the
+ * smaller file where it is enough (`sizes`), so a grid never downloads full-size photos.
+ */
+function Img({ image, basePath, sizes = '100vw' }: { image: ContentImage; basePath: string; sizes?: string }) {
+  const src = resolveHref(image.src, basePath)
+  const srcSet = image.thumb ? `${resolveHref(image.thumb, basePath)} 640w, ${src} ${image.width}w` : undefined
+  return <img src={src} srcSet={srcSet} sizes={srcSet ? sizes : undefined} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+}
+
+const gridSizes = '(min-width: 64rem) 25vw, (min-width: 40rem) 33vw, 50vw'
+
+/** A gallery image: the thumbnail in the grid, linked to the full image. */
+function GalleryItem({ image, basePath }: { image: ContentImage; basePath: string }) {
+  return (
+    <li>
+      <a href={resolveHref(image.src, basePath)}>
+        <Img image={image} basePath={basePath} sizes={gridSizes} />
+      </a>
+    </li>
+  )
 }
 
 function Cancelled({ status, label }: { status: 'scheduled' | 'cancelled' | undefined; label: string }) {
@@ -44,20 +66,20 @@ export const defaultBlocks: BlockComponents = {
       {data.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
     </section>
   ),
-  imageText: ({ data, level }) => (
+  imageText: ({ data, level, basePath }) => (
     <section data-block="imageText">
-      <Img image={data.image} />
+      <Img image={data.image} basePath={basePath} sizes="(min-width: 48rem) 50vw, 100vw" />
       <div>
         {data.heading ? <Heading level={level}>{data.heading}</Heading> : null}
         {data.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
       </div>
     </section>
   ),
-  cardGrid: ({ data, level }) => (
+  cardGrid: ({ data, level, basePath }) => (
     <ul data-block="cardGrid">
       {data.map((card: Card, i) => (
         <li key={i}>
-          {card.image ? <Img image={card.image} /> : null}
+          {card.image ? <Img image={card.image} basePath={basePath} sizes={gridSizes} /> : null}
           <Heading level={level}>{card.title}</Heading>
           {card.date ? <p><time dateTime={card.date}>{card.date}</time></p> : null}
           {card.text ? <p>{card.text}</p> : null}
@@ -65,11 +87,23 @@ export const defaultBlocks: BlockComponents = {
       ))}
     </ul>
   ),
-  gallery: ({ data }) => (
-    <ul data-block="gallery">
-      {data.map((image, i) => <li key={i}><Img image={image} /></li>)}
-    </ul>
-  ),
+  // Newest first, as the record holds them. The first images show at once; the rest open from a
+  // native "show more" (no JavaScript), and their lazy images load only when opened.
+  gallery: ({ data, basePath, moreLabel }) => {
+    const shown = data.slice(0, limits.galleryShown)
+    const more = data.slice(limits.galleryShown)
+    return (
+      <div data-block="gallery">
+        <ul>{shown.map((image) => <GalleryItem key={image.src} image={image} basePath={basePath} />)}</ul>
+        {more.length > 0 ? (
+          <details>
+            <summary>{moreLabel} ({more.length})</summary>
+            <ul>{more.map((image) => <GalleryItem key={image.src} image={image} basePath={basePath} />)}</ul>
+          </details>
+        ) : null}
+      </div>
+    )
+  },
   schedule: ({ data, cancelledLabel }) => (
     // A list, not a table: it wraps on narrow screens without project CSS (extreme-content test).
     <ul data-block="schedule">
