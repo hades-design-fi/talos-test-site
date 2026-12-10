@@ -6,13 +6,6 @@
       "tone": "warning",
       "validUntil": "2027-07-09",
       "id": "kahvila-kuunsilta-on-suljettu"
-    },
-    {
-      "heading": "Kahvila Kuunsilta on suljettu inventaarion vuoksi su 20.12.",
-      "text": "Kahvila Kuunsilta on suljettu inventaarion vuoksi su 20.12. Palvelemme taas normaalisti ma 21.12. klo 11 alkaen.",
-      "tone": "warning",
-      "validUntil": "2026-12-20",
-      "id": "kahvila-kuunsilta-on-suljettu-inventaarion-vuoks"
     }
   ]
 }
