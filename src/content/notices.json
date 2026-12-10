@@ -1,11 +1,3 @@
 {
-  "items": [
-    {
-      "heading": "Kahvila on suljettu",
-      "text": "Kahvila on suljettu pe 25.6. – la 26.6. Avaamme taas su 27.6. klo 11.",
-      "tone": "info",
-      "validUntil": "2027-06-26",
-      "id": "kahvila-on-suljettu"
-    }
-  ]
+  "items": []
 }
