@@ -3,12 +3,17 @@
     {
       "id": "kahvi",
       "item": "Kahvi",
-      "price": "2,90 €"
+      "price": "3,10 €"
     },
     {
       "id": "korvapuusti",
       "item": "Korvapuusti",
-      "price": "3,50 €"
+      "price": "3,80 €"
+    },
+    {
+      "item": "Lohikeitto ja leipä",
+      "price": "13,50 €",
+      "id": "lohikeitto-ja-leipa"
     }
   ]
 }
