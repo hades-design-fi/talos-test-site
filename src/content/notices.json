@@ -1,3 +1,11 @@
 {
-  "items": []
+  "items": [
+    {
+      "heading": "Kahvila Kuunsilta on suljettu",
+      "text": "Kahvila Kuunsilta on suljettu inventaarion vuoksi pe 9.7. Palvelemme taas normaalisti la 10.7. klo 11 alkaen. Iltanäytös pelataan normaalisti, väliaikatarjoilu toimii!",
+      "tone": "warning",
+      "validUntil": "2027-07-09",
+      "id": "kahvila-kuunsilta-on-suljettu"
+    }
+  ]
 }
