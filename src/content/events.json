@@ -1,3 +1,12 @@
 {
-  "items": []
+  "items": [
+    {
+      "title": "Lavatanssit",
+      "date": "2027-08-14",
+      "time": "19–23",
+      "place": "Kuunsillan lavalla",
+      "description": "Tahdissa Orkesteri Kuunvalo. Liput 15 € ovelta, kahvio avoinna.",
+      "id": "lavatanssit-2027-08-14"
+    }
+  ]
 }
