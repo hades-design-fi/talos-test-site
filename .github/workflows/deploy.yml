@@ -44,6 +44,12 @@ jobs:
       TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
       ANALYTICS_ID: ${{ vars.ANALYTICS_ID }}
     steps:
+      # TALOS test website only: the TALOS end-to-end runner (npm run e2e in TALOS) sets this
+      # variable to force a failed deploy, and clears it afterwards. Never set it by hand.
+      - name: Forced failure for the TALOS end-to-end test
+        if: vars.TALOS_E2E_FAIL_DEPLOY == 'true'
+        run: exit 1
+
       - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v7
