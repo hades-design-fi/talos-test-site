@@ -118,7 +118,7 @@ export const site = {
   locales: ['fi'],
   deployment: {
     repository: 'talos-test-site',
-    githubOwner: 'samijturunen01',
+    githubOwner: 'hades-design-fi',
     productionUrl: '',
   },
   business: {

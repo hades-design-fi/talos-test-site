@@ -1,7 +1,7 @@
 # TALOS Testiteatteri (test website)
 
 The single test website of TALOS (TALOS repository, docs/TESTING.md, "The test environment"). It is a
-fictional demo, published with noindex at https://samijturunen01.github.io/talos-test-site/.
+fictional demo, published with noindex at https://hades-design-fi.github.io/talos-test-site/.
 
 - Managed sections: `src/content/talos.json` and records in `src/content/`, rendered by
   `src/talos/TalosSections.tsx`.
