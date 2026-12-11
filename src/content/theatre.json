@@ -1,32 +1,46 @@
 {
-  "period": "2026",
+  "ticketLink": {
+    "label": "Liput ja yhteystiedot",
+    "href": "/#yhteys"
+  },
+  "sections": [],
   "intro": {
-    "heading": "Nummisuutarit",
+    "heading": "Tukkijoella",
     "paragraphs": [
-      "Aleksis Kiven komedia Kuunsillan lavalla kesällä 2026."
+      "Ensi kesänä Kuunsillan lavalla nähdään Teuvo Pakkalan klassikko Tukkijoella!"
     ]
   },
   "showtimes": [
     {
-      "date": "2026-06-20",
+      "date": "2027-06-19",
       "time": "18:00",
-      "title": "Nummisuutarit"
+      "title": "Tukkijoella"
+    },
+    {
+      "date": "2027-06-20",
+      "time": "14:00",
+      "title": "Tukkijoella"
+    },
+    {
+      "date": "2027-06-30",
+      "time": "19:00",
+      "title": "Tukkijoella"
     }
   ],
   "tickets": [
     {
       "item": "Aikuiset",
-      "price": "22 €"
+      "price": "25 €"
     },
     {
       "item": "Lapset (alle 12 v.)",
-      "price": "10 €"
+      "price": "12 €"
+    },
+    {
+      "item": "Perhelippu",
+      "price": "60 €",
+      "note": "Lippuja myydään ovelta tunti ennen esitystä."
     }
   ],
-  "notices": [],
-  "sections": [],
-  "ticketLink": {
-    "label": "Liput ja yhteystiedot",
-    "href": "/#yhteys"
-  }
+  "period": "2027"
 }
